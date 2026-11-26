@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NextGen Education</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px 6%;background:#10233c;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:bold;color:#48d5ff}
+button{border:0;padding:12px 16px;border-radius:8px;cursor:pointer;font-weight:bold}
+.lang{background:#174a70;color:white}
+.hero{text-align:center;padding:65px 15px;background:linear-gradient(130deg,#102c50,#08799c)}
+.hero h1{font-size:36px}
+.hero p{color:#d5eafa}
+input{width:90%;max-width:450px;padding:15px;border:0;border-radius:9px;margin-top:18px}
+.filters{text-align:center;padding:25px}
+.filters button{margin:5px;background:#173653;color:white}
+.grid{padding:10px 6% 50px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#10243d;padding:22px;border-radius:14px;border:1px solid #244461}
+.card h3{color:#55d5ff;min-height:45px}
+.card p{color:#b9cadd}
+.paper{background:#087ca8;color:white;margin:5px 3px 0 0}
+.notice{margin:20px 6%;padding:22px;background:#142c46;border-radius:12px;line-height:1.8}
+a{color:#54d6ff}
+footer{text-align:center;padding:30px;background:#10233c;color:#bdcddd}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">NEXTGEN EDUCATION</div>
+<button class="lang" onclick="toggleLang()">বাংলা / English</button>
+</header>
+
+<section class="hero">
+<h1 id="title">Your HSC Journey Starts Here</h1>
+<p id="subtitle">Quality notes for HSC Business Studies students.</p>
+<input id="search" placeholder="Search subjects..." oninput="render()">
+</section>
+
+<div class="filters">
+<button onclick="setFilter('all')">All Subjects</button>
+<button onclick="setFilter('compulsory')">Compulsory</button>
+<button onclick="setFilter('business')">Business Studies</button>
+</div>
+
+<main class="grid" id="subjects"></main>
+
+<section class="notice">
+<h3 id="paymentTitle">Payment & Contact</h3>
+<p>bKash: <strong>01886003368</strong></p>
+<p>WhatsApp: <a href="https://wa.me/8801831444144">01831444144</a></p>
+<p>Contact us for payment instructions. Notes will be provided after payment verification.</p>
+</section>
+
+<footer>
+<h3>NextGen Education</h3>
+<p>Learn Today. Lead Tomorrow.</p>
+<p>© 2026 NextGen Education</p>
+</footer>
+
+<script>
+const subjects=[
+["Bangla","বাংলা","compulsory"],
+["English","ইংরেজি","compulsory"],
+["ICT","তথ্য ও যোগাযোগ প্রযুক্তি","compulsory"],
+["Accounting","হিসাববিজ্ঞান","business"],
+["Finance, Banking & Insurance","ফিন্যান্স, ব্যাংকিং ও বিমা","business"],
+["Business Organization & Management","ব্যবসায় সংগঠন ও ব্যবস্থাপনা","business"],
+["Production Management & Marketing","উৎপাদন ব্যবস্থাপনা ও বিপণন","business"],
+["Economics","অর্থনীতি","business"]
+];
+
+let bengali=false;
+let filter="all";
+
+function setFilter(f){
+filter=f;
+render();
+}
+
+function toggleLang(){
+bengali=!bengali;
+document.getElementById("title").innerText=bengali?
+"তোমার HSC যাত্রা শুরু হোক এখানে":
+"Your HSC Journey Starts Here";
+document.getElementById("subtitle").innerText=bengali?
+"HSC ব্যবসায় শিক্ষা বিভাগের শিক্ষার্থীদের জন্য মানসম্মত নোট।":
+"Quality notes for HSC Business Studies students.";
+document.getElementById("paymentTitle").innerText=bengali?
+"পেমেন্ট ও যোগাযোগ":"Payment & Contact";
+render();
+}
+
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+
+document.getElementById("subjects").innerHTML=
+subjects
+.filter(s=>filter==="all"||s[2]===filter)
+.filter(s=>(s[0]+" "+s[1]).toLowerCase().includes(q))
+.map(s=>`
+<div class="card">
+<h3>${bengali?s[1]:s[0]}</h3>
+<p>${s[2]==="business"?"Business Studies":"Compulsory"}</p>
+<button class="paper" onclick="comingSoon()">${bengali?"১ম পত্র":"1st Paper"}</button>
+<button class="paper" onclick="comingSoon()">${bengali?"২য় পত্র":"2nd Paper"}</button>
+</div>
+`).join("");
+}
+
+function comingSoon(){
+alert(bengali?"নোট শীঘ্রই যোগ করা হবে!":"Notes will be added soon!");
+}
+
+render();
+</script>
+
+</body>
+</html>
